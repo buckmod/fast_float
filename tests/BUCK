@@ -1,0 +1,14 @@
+[
+    cxx_test(
+        name = case,
+        srcs = ["//:source[{}]".format(case)],
+        deps = ["//:fast_float"],
+    )
+    for case in ["example_test", "fast_int", "json_fmt", "fortran", "hex_float_test", "wide_char_test", "string_test"]
+]
+
+cxx_test(
+    name = "smoke",
+    srcs = ["consumer.cc"],
+    deps = ["//:fast_float"],
+)
